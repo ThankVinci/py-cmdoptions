@@ -23,6 +23,9 @@ class Executor:
     def addOption(self, option:Union[Option, str]):
         self.options.addOption(option)
     
+    def clearOption(self):
+        self.options.clearOption()
+    
     def execute(self):
         return type(self)._execute(f'{self}')
     
@@ -59,6 +62,7 @@ class Executor:
 def main():
     exec = Executor()
     exec.addOption('666')
+    exec.addOption(Option(777))
     exec.execute()
     print(exec.run().stdout)
 

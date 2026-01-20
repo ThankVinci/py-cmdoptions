@@ -38,6 +38,9 @@ class OptionSet:
             self.__options.append(option)
         else:
             print(f'{option} is a {type(option)}!')
+    
+    def clearOption(self):
+        self.__options.clear()
 
 # you can extend `Option` to override `opt` and `prio`, like this:
 class __TestOption(Option):
