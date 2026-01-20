@@ -15,9 +15,9 @@ class Option:
     def __str__(self):
         arg = []
         if(len(type(self).opt) > 0):
-            arg.append(f'{type(self).opt}')
+            arg.append(type(self).opt)
         if(len(self.value) > 0):
-            arg.append(f'{self.value}')
+            arg.append(self.value)
         return ' '.join(f'{__}' for __ in arg)
 
 # OptionSet is a list of Option
