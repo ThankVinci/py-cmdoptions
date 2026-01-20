@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py_cmdoptions"
+keywords = ["command-line", "options"]
+dynamic = ["version"]
+authors = [{ name = "ThankVinci", email = "thankvinci@163.com" }]
+description = "To create command-line and options."
+readme = "README.md"
+license-files = ["LICENSE"]
+requires-python = ">=3.8"
+# dependencies = ["XXX==X.X.X", "XXX==X.X.X", "XXX==X.X.X"]
+
+[project.optional-dependencies]
+dev = []
+
+[tool.setuptools.packages]
+find = { where = ["./src"] } 
+
+[project.urls]
+Homepage = "https://github.com/ThankVinci/py-cmdoptions"
+Repository = "https://github.com/ThankVinci/py-cmdoptions.git"

@@ -1,0 +1,5 @@
+/build
+/dist
+/src/py_cmdoptions.egg-info
+/src/py_cmdoptions/__pycache__
+/src/py_cmdoptions/examples/__pycache__
