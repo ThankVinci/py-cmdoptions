@@ -1,15 +1,16 @@
 from __future__ import annotations
 from typing import Any, List, Union
 
-# `prio` and `opt` are class properties.
-# option `value` is a object property.
+# `opt` is a class property.
+# `prio` and `value` are object properties.
 class Option:
-    prio:int = 0 # option priority
     opt:str = ''
+    prio:int = 0 # option default priority
     value:str
 
     def __init__(self, val:Any=''):
         self.value = f'{val}'
+        self.prio = type(self).prio
     
     # to Arg
     def __str__(self):
@@ -19,6 +20,11 @@ class Option:
         if(len(self.value) > 0):
             arg.append(self.value)
         return ' '.join(f'{__}' for __ in arg)
+    
+    # set option priority
+    def setPriority(self, prio:int)->Option:
+        self.prio = prio
+        return self
 
 # OptionSet is a list of Option
 # 1. add options to OptionSet
@@ -29,9 +35,10 @@ class OptionSet:
     def __init__(self):
         self.__options = []
     
-    # to Args
+    # to Args(sort by option priority)
     def __str__(self):
-        return ' '.join(f'{option}' for option in self.__options)
+        options = sorted(self.__options, key=lambda opt: opt.prio)
+        return ' '.join(f'{option}' for option in options)
     
     def addOption(self, option:Union[Option, str]):
         if(isinstance(option, (Option, str))):
@@ -44,17 +51,19 @@ class OptionSet:
 
 # you can extend `Option` to override `opt` and `prio`, like this:
 class __TestOption(Option):
+    prio:int = 1
     opt:str = '-test'
 
     def __init__(self, val:int):
         super().__init__(val)
 
 def main():
-    opt = __TestOption(666)
-    print(opt)
     optset = OptionSet()
-    optset.addOption(opt)
-    optset.addOption(opt)
+    optset.addOption(Option('prio0_0'))
+    optset.addOption(__TestOption('prio1_0'))
+    optset.addOption(__TestOption('prio1_1'))
+    optset.addOption(__TestOption('prio1_2').setPriority(-1))
+    optset.addOption(Option('prio0_1'))
     print(optset)
 
 if __name__ == '__main__':
