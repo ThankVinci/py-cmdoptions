@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import List, Union
+from typing import Tuple, Union
 from os.path import dirname
 import os, subprocess
 
@@ -24,7 +24,7 @@ class Executor:
         self.options.addOption(option)
         return self
 
-    def addOptions(self, options:List[Union[Option, str]])->Executor:
+    def addOptions(self, options:Tuple[Union[Option, str]])->Executor:
         for option in options:
             self.addOption(option)
         return self
