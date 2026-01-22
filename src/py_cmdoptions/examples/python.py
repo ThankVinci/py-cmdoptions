@@ -17,7 +17,7 @@ def main():
     py.addOption(Version())
     py.execute()
 
-    py.clearOption()
+    py.clearOptions()
     
     py.addOption(Module(Pip('list')))
     py.execute()

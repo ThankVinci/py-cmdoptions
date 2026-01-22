@@ -5,7 +5,7 @@ from typing import Any, List, Union
 # `prio` and `value` are object properties.
 class Option:
     opt:str = ''
-    prio:int = 0 # option default priority
+    prio:int = 0 # Option default priority
     value:str
 
     def __init__(self, val:Any=''):
@@ -21,13 +21,13 @@ class Option:
             arg.append(self.value)
         return ' '.join(f'{__}' for __ in arg)
     
-    # set option priority
+    # set Option priority
     def setPriority(self, prio:int)->Option:
         self.prio = prio
         return self
 
 # OptionSet is a list of Option
-# 1. add options to OptionSet
+# 1. add a Option to OptionSet
 # 2. convert OptionSet to Args
 class OptionSet:
     __options:List[Option]
@@ -40,13 +40,17 @@ class OptionSet:
         options = sorted(self.__options, key=lambda opt: opt.prio)
         return ' '.join(f'{option}' for option in options)
     
+    # add a Option to OptionSet
     def addOption(self, option:Union[Option, str]):
-        if(isinstance(option, (Option, str))):
+        if(isinstance(option, str)):
+            option = Option(option)
+        if(isinstance(option, Option)):
             self.__options.append(option)
         else:
             print(f'{option} is a {type(option)}!')
     
-    def clearOption(self):
+    # clear all Options
+    def clearOptions(self):
         self.__options.clear()
 
 # you can extend `Option` to override `opt` and `prio`, like this:

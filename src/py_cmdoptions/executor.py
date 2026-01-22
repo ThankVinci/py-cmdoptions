@@ -23,8 +23,8 @@ class Executor:
     def addOption(self, option:Union[Option, str]):
         self.options.addOption(option)
     
-    def clearOption(self):
-        self.options.clearOption()
+    def clearOptions(self):
+        self.options.clearOptions()
     
     def execute(self):
         return type(self)._execute(f'{self}')
