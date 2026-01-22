@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Any, List, Union
+from typing import Any, List, Union, Tuple
 
 # `opt` is a class property.
 # `prio` and `value` are object properties.
@@ -27,7 +27,7 @@ class Option:
         return self
 
 # OptionSet is a list of Option
-# 1. add a Option to OptionSet
+# 1. add Options to OptionSet
 # 2. convert OptionSet to Args
 class OptionSet:
     __options:List[Option]
@@ -41,14 +41,21 @@ class OptionSet:
         return ' '.join(f'{option}' for option in options)
     
     # add a Option to OptionSet
-    def addOption(self, option:Union[Option, str]):
+    def addOption(self, option:Union[Option, str])->OptionSet:
         if(isinstance(option, str)):
             option = Option(option)
         if(isinstance(option, Option)):
             self.__options.append(option)
         else:
             print(f'{option} is a {type(option)}!')
+        return self
     
+    # add Options to OptionSet
+    def addOptions(self, options:Tuple[Union[Option, str]])->OptionSet:
+        for option in options:
+            self.addOption(option)
+        return self
+
     # clear all Options
     def clearOptions(self):
         self.__options.clear()

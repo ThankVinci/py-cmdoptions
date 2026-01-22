@@ -20,8 +20,14 @@ class Executor:
     def __str__(self):
         return type(self).getCommand(self.options)
     
-    def addOption(self, option:Union[Option, str]):
+    def addOption(self, option:Union[Option, str])->Executor:
         self.options.addOption(option)
+        return self
+
+    def addOptions(self, options:List[Union[Option, str]])->Executor:
+        for option in options:
+            self.addOption(option)
+        return self
     
     def clearOptions(self):
         self.options.clearOptions()
