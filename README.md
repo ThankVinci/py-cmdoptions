@@ -6,7 +6,7 @@ you can extend `Executor` to create a new `cmd` types.
 
 you can also extend `Option` to create a new `option` types.
 
-# example1
+## example1
 
 ```python
 
@@ -29,7 +29,7 @@ some command options have a specific order, such as `ffmpeg`:
 
 `usage: ffmpeg [options] [[infile options] -i infile]... {[outfile options] outfile}...`
 
-# example2
+## example2
 
 ```python
 
