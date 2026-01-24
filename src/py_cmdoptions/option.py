@@ -1,4 +1,5 @@
 from __future__ import annotations
+from enum import Enum
 from typing import Any, List, Union, Tuple
 
 # `opt` is a class property.
@@ -25,6 +26,10 @@ class Option:
     def setPriority(self, prio:int)->Option:
         self.prio = prio
         return self
+
+class OptionEnum(Enum):
+    def __str__(self):
+        return f'{self.value}'
 
 # OptionSet is a list of Option
 # 1. add Options to OptionSet
