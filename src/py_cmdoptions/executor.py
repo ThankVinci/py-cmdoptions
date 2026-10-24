@@ -50,20 +50,8 @@ class Executor:
     def process(self):
         return type(self)._process(f'{self}', self.env)
 
-    def shell(self, shelltype:ShellType = ShellType.Run):
-        retcode = False
-        data = b''
-        if(shelltype is ShellType.Run):
-            cproc = self.run()
-            retcode = (cproc.returncode == 0)
-            data = cproc.stdout
-        elif(shelltype is ShellType.Process):
-            cproc = self.process()
-            retcode = (cproc.returncode == 0)
-            data = cproc.stdout
-        else:
-            print(f'do not support ShellType:{shelltype}')
-        return (retcode, data)
+    def shell(self, failedmsg:str = '', successmsg:str = '', shelltype:ShellType = ShellType.Run):
+        return type(self)._shell(f'{self}', failedmsg, successmsg, self.env, shelltype)
     
     @classmethod
     def getCommand(cls, options:OptionSet)->str:
@@ -90,20 +78,28 @@ class Executor:
         proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
         return proc
 
-def shell(cmd:str, env:Dict[str,str]=os.environ.copy(), shelltype:ShellType = ShellType.Run)->Tuple[bool, Union[bytes, Any]]:
-    retcode = False
-    data = b''
-    if(shelltype is ShellType.Run):
-        cproc = Executor._run(cmd, env)
-        retcode = (cproc.returncode == 0)
-        data = cproc.stdout
-    elif(shelltype is ShellType.Process):
-        cproc = Executor._process(cmd, env)
-        retcode = (cproc.returncode == 0)
-        data = cproc.stdout
-    else:
-        print(f'do not support ShellType:{shelltype}')
-    return (retcode, data)
+    @classmethod
+    def _shell(cls, cmd:str, failedmsg:str = '', successmsg:str = '', env:Dict[str,str]=os.environ.copy(), shelltype:ShellType = ShellType.Run)->Tuple[bool, Union[bytes, Any]]:
+        ret = False
+        data = b''
+        if(shelltype is ShellType.Run):
+            cproc = cls._run(cmd, env)
+            ret = (cproc.returncode == 0)
+            data = cproc.stdout
+        elif(shelltype is ShellType.Process):
+            cproc = cls._process(cmd, env)
+            ret = (cproc.returncode == 0)
+            data = cproc.stdout
+        else:
+            print(f'do not support ShellType:{shelltype}')
+        if(len(failedmsg) > 0):
+            print(f'{str(cmd)[0:20]}..., {ret}: {failedmsg}')
+        if(len(successmsg) > 0):
+            print(f'{str(cmd)[0:20]}..., {ret}: {successmsg}')
+        return (ret, data)
+
+def shell(cmd:str, failedmsg:str = '', successmsg:str = '', env:Dict[str,str]=os.environ.copy(), shelltype:ShellType = ShellType.Run)->Tuple[bool, Union[bytes, Any]]:
+    return Executor._shell(cmd, failedmsg, successmsg, env, shelltype)
 
 def main():
     exec = Executor()
@@ -114,8 +110,8 @@ def main():
     print(exec.execute())
     print(exec.run().stdout)
 
-    print(shell('echo 1'))
-    print(shell('ech 1'))
+    shell('echo 1', successmsg='success')
+    shell('ech 1', failedmsg='cannot execute')
 
 if __name__ == '__main__':
     main()
