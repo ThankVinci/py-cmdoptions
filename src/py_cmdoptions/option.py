@@ -70,7 +70,7 @@ class __TestOption(Option):
     prio:int = 1
     opt:str = '-test'
 
-    def __init__(self, val:int):
+    def __init__(self, val:Any):
         super().__init__(val)
 
 def main():
