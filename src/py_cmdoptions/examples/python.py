@@ -1,4 +1,5 @@
 from py_cmdoptions.executor import Executor, Option
+import os
 
 class Python(Executor):
     cmd:str = 'python'
@@ -15,12 +16,12 @@ class Pip(Option):
 def main():
     py = Python()
     py.addOption(Version())
-    py.execute()
-
+    print(py.shell())
+    
     py.clearOptions()
     
     py.addOption(Module(Pip('list')))
-    py.execute()
+    print(py.shell())
 
 
 if __name__ == '__main__':
