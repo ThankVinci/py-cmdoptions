@@ -92,9 +92,9 @@ class Executor:
             data = cproc.stdout
         else:
             print(f'do not support ShellType:{shelltype}')
-        if(len(failedmsg) > 0):
+        if(not ret and len(failedmsg) > 0):
             print(f'{str(cmd)[0:20]}..., {ret}: {failedmsg}')
-        if(len(successmsg) > 0):
+        if(ret and len(successmsg) > 0):
             print(f'{str(cmd)[0:20]}..., {ret}: {successmsg}')
         return (ret, data)
 
@@ -110,8 +110,8 @@ def main():
     print(exec.execute())
     print(exec.run().stdout)
 
-    shell('echo 1', successmsg='success')
-    shell('ech 1', failedmsg='cannot execute')
+    shell('echo 1', successmsg='success', failedmsg='failed')
+    shell('ech 1', successmsg='success', failedmsg='failed')
 
 if __name__ == '__main__':
     main()

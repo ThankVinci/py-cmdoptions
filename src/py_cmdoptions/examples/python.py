@@ -16,12 +16,12 @@ class Pip(Option):
 def main():
     py = Python()
     py.addOption(Version())
-    py.shell(successmsg='GetVersion succeed!')
+    py.shell(successmsg='success', failedmsg='failed')
     
     py.clearOptions()
     
     py.addOption(Module(Pip('list')))
-    py.shell(successmsg='Get pip list succeed!')
+    py.shell(successmsg='success', failedmsg='failed')
 
 
 if __name__ == '__main__':
