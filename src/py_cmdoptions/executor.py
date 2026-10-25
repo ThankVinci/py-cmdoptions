@@ -93,10 +93,18 @@ class Executor:
         else:
             print(f'do not support ShellType:{shelltype}')
         if(not ret and len(failedmsg) > 0):
-            print(f'{str(cmd)[0:20]}..., {ret}: {failedmsg}')
+            print(f'{cls._shortcmd(cmd)}, {ret}: {failedmsg}')
         if(ret and len(successmsg) > 0):
-            print(f'{str(cmd)[0:20]}..., {ret}: {successmsg}')
+            print(f'{cls._shortcmd(cmd)}, {ret}: {successmsg}')
         return (ret, data)
+
+    @classmethod
+    def _shortcmd(cls, cmd:str, maxlen:int=99)->str:
+        if(len(cmd.encode()) < maxlen):
+            return cmd
+        head = cmd.encode()[:((maxlen-3)//2)].decode(errors='ignore')
+        tail = cmd.encode()[-((maxlen-3)//2):].decode(errors='ignore')
+        return f'{head}...{tail}'
 
 def shell(cmd:str, failedmsg:str = '', successmsg:str = '', env:Dict[str,str]=os.environ.copy(), shelltype:ShellType = ShellType.Run)->Tuple[bool, Union[bytes, Any]]:
     return Executor._shell(cmd, failedmsg, successmsg, env, shelltype)
