@@ -93,14 +93,14 @@ class Executor:
         else:
             print(f'do not support ShellType:{shelltype}')
         if(not ret and len(failedmsg) > 0):
-            print(f'{cls._shortcmd(cmd)}, {ret}: {failedmsg}')
+            print(f'{cls._shortcmd(cmd, -1)}, {ret}: {failedmsg}')
         if(ret and len(successmsg) > 0):
-            print(f'{cls._shortcmd(cmd)}, {ret}: {successmsg}')
+            print(f'{cls._shortcmd(cmd, -1)}, {ret}: {successmsg}')
         return (ret, data)
 
     @classmethod
     def _shortcmd(cls, cmd:str, maxlen:int=99)->str:
-        if(len(cmd.encode()) < maxlen):
+        if(len(cmd.encode()) < maxlen or maxlen == -1):
             return cmd
         head = cmd.encode()[:((maxlen-3)//2)].decode(errors='ignore')
         tail = cmd.encode()[-((maxlen-3)//2):].decode(errors='ignore')
