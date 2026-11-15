@@ -1,13 +1,12 @@
 from __future__ import annotations
 from typing import Tuple, Union, Dict, Any
-from os.path import dirname
 from enum import IntEnum
 import os, subprocess
 
 if __name__ == '__main__':
     import sys
     from os.path import dirname
-    sys.path.append(dirname(dirname(__file__))) # append './../' to sys.path
+    sys.path.append(dirname(dirname(__file__)))
 
 from py_cmdoptions.option import Option, OptionSet
 
