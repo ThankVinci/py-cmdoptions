@@ -8,7 +8,7 @@ if __name__ == '__main__':
     from os.path import dirname
     sys.path.append(dirname(dirname(dirname(__file__))))
 
-from py_cmdoptions.executor import Executor, ShellType, shell
+from py_cmdoptions.executor import Executor, shell
 
 def echo(data:str, path:Union[Path, str])->bool:
     return shell(f'echo {data} > {path}', successmsg='successful', failedmsg='failed')[0]
