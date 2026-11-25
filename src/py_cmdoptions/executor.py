@@ -10,10 +10,6 @@ if __name__ == '__main__':
 
 from py_cmdoptions.option import Option, OptionSet
 
-class ShellType(IntEnum):
-    Run = 0
-    Process = 1
-
 class Executor:
     cmd:str = 'echo'
     options:OptionSet
@@ -40,17 +36,14 @@ class Executor:
     def clearOptions(self):
         self.options.clearOptions()
     
-    def execute(self):
-        return type(self)._execute(f'{self}', self.env)
-    
-    def run(self):
-        return type(self)._run(f'{self}', self.env)
+    def run(self, bQuiet:bool = True):
+        return type(self)._run(f'{self}', bQuiet, self.env)
     
     def process(self):
         return type(self)._process(f'{self}', self.env)
 
-    def shell(self, failedmsg:str = '', successmsg:str = '', shelltype:ShellType = ShellType.Run):
-        return type(self)._shell(f'{self}', failedmsg, successmsg, self.env, shelltype)
+    def shell(self, failedmsg:str = '', successmsg:str = '', bQuiet:bool = True):
+        return type(self)._shell(f'{self}', failedmsg, successmsg, bQuiet, self.env)
     
     @classmethod
     def getCommand(cls, options:OptionSet)->str:
@@ -63,13 +56,11 @@ class Executor:
         return ' '.join(f'{__}' for __ in cmd)
     
     @classmethod
-    def _execute(cls, cmd:str, env:Dict[str,str]=os.environ.copy())->int:
-        res = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
-        return res.returncode
-
-    @classmethod
-    def _run(cls, cmd:str, env:Dict[str,str]=os.environ.copy())->subprocess.CompletedProcess:
-        res = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+    def _run(cls, cmd:str, bQuiet:bool = True, env:Dict[str,str]=os.environ.copy())->subprocess.CompletedProcess:
+        _stdout = _stderr = None
+        if(bQuiet):
+            _stdout = _stderr = subprocess.PIPE
+        res = subprocess.run(cmd, shell=True, stdout=_stdout, stderr=_stderr, env=env)
         return res
 
     @classmethod
@@ -78,19 +69,11 @@ class Executor:
         return proc
 
     @classmethod
-    def _shell(cls, cmd:str, failedmsg:str = '', successmsg:str = '', env:Dict[str,str]=os.environ.copy(), shelltype:ShellType = ShellType.Run)->Tuple[bool, Union[bytes, Any]]:
+    def _shell(cls, cmd:str, failedmsg:str = '', successmsg:str = '', bQuiet=True, env:Dict[str,str]=os.environ.copy())->Tuple[bool, Union[bytes, Any]]:
         ret = False
-        data = b''
-        if(shelltype is ShellType.Run):
-            cproc = cls._run(cmd, env)
-            ret = (cproc.returncode == 0)
-            data = cproc.stdout
-        elif(shelltype is ShellType.Process):
-            cproc = cls._process(cmd, env)
-            ret = (cproc.returncode == 0)
-            data = cproc.stdout
-        else:
-            print(f'do not support ShellType:{shelltype}')
+        cproc = cls._run(cmd, bQuiet, env)
+        ret = (cproc.returncode == 0)
+        data = cproc.stdout
         if(not ret and len(failedmsg) > 0):
             print(f'{cls._shortcmd(cmd, -1)}, {ret}: {failedmsg}')
         if(ret and len(successmsg) > 0):
@@ -105,20 +88,25 @@ class Executor:
         tail = cmd.encode()[-((maxlen-3)//2):].decode(errors='ignore')
         return f'{head}...{tail}'
 
-def shell(cmd:str, failedmsg:str = '', successmsg:str = '', env:Dict[str,str]=os.environ.copy(), shelltype:ShellType = ShellType.Run)->Tuple[bool, Union[bytes, Any]]:
-    return Executor._shell(cmd, failedmsg, successmsg, env, shelltype)
+def shell(cmd:str, failedmsg:str = '', successmsg:str = '', bQuiet:bool = True, env:Dict[str,str]=os.environ.copy())->Tuple[bool, Union[bytes, Any]]:
+    return Executor._shell(cmd, failedmsg, successmsg, bQuiet, env)
+
+def process(cmd:str, env:Dict[str,str]=os.environ.copy())->Tuple[bool, Union[bytes, Any]]:
+    return Executor._process(cmd, env)
 
 def main():
     exec = Executor()
     env = os.environ.copy()
+    # env['PATH'] = env['PATH'] + r';C:\Path\ffmpeg\ffmpeg-master-latest-win64-gpl-shared\bin'
     exec.setEnv(env)
     exec.addOption('666')
     exec.addOption(Option(777))
-    print(exec.execute())
     print(exec.run().stdout)
+    exec.run(bQuiet=False)
 
     shell('echo 1', successmsg='success', failedmsg='failed')
     shell('ech 1', successmsg='success', failedmsg='failed')
+    # shell('ffmpeg --help', successmsg='success', failedmsg='failed', env=env, bQuiet=False)
 
 if __name__ == '__main__':
     main()
