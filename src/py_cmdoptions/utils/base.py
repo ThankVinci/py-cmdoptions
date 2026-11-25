@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import Tuple, Union, Dict, Any
 from pathlib import Path
-import os
+import sys
 
 if __name__ == '__main__':
     import sys
