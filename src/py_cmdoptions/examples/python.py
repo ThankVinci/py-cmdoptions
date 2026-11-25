@@ -16,7 +16,7 @@ class Pip(Option):
 def main():
     py = Python()
     py.addOption(Version())
-    py.shell(successmsg='success', failedmsg='failed')
+    py.shell(successmsg='success', failedmsg='failed', bQuiet=False)
     
     py.clearOptions()
     
