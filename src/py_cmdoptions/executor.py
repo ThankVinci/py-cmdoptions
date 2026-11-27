@@ -91,7 +91,7 @@ class Executor:
 def shell(cmd:str, failedmsg:str = '', successmsg:str = '', bQuiet:bool = True, env:Dict[str,str]=os.environ.copy())->Tuple[bool, Union[bytes, Any]]:
     return Executor._shell(cmd, failedmsg, successmsg, bQuiet, env)
 
-def process(cmd:str, env:Dict[str,str]=os.environ.copy())->Tuple[bool, Union[bytes, Any]]:
+def process(cmd:str, env:Dict[str,str]=os.environ.copy())->subprocess.Popen[bytes]:
     return Executor._process(cmd, env)
 
 def main():
